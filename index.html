@@ -1,23 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ERROR 404: Época no encontrada</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ERROR 404: Las 5 Llaves de Chronos</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-  <header>
-    <h1>ERROR 404: ÉPOCA NO ENCONTRADA</h1>
-    <button id="mbtn" class="alt mini" onclick="toggleMusic()">♪ MUSICA: OFF</button>
-  </header>
-  <div id="hud"><span id="sc"></span><span class="bar"><i id="bar"></i></span><span id="bs"></span></div>
-  <div id="wrap"><canvas id="cv" width="320" height="180"></canvas></div>
-  <div id="box"></div>
-</main>
-<script src="js/data.js"></script>
-<script src="js/game.js"></script>
+  <main>
+    <header>
+      <h1>ERROR 404: LAS 5 LLAVES DE CHRONOS</h1>
+      <div class="top-btns">
+        <button class="alt mini" onclick="toggleFS()">⛶ PANTALLA</button>
+        <button id="mapbtn" class="alt mini" onclick="openMap()" style="display:none">🌌 NEXO</button>
+        <button id="mbtn" class="alt mini" onclick="toggleMusic()">♪ MÚSICA: OFF</button>
+      </div>
+    </header>
+
+    <div id="hud" style="display:none">
+      <div class="hud-stats">
+        <span id="sc">PTS 0</span>
+        <span id="keys" class="hud-tag">🔑 LLAVES: 0/5</span>
+        <span id="logs" class="hud-tag">📄 LOGS: 0/5</span>
+        <span id="bs">MEJOR 0</span>
+      </div>
+      <div id="obj" class="hud-obj">🎯 OBJETIVO: Explora tu habitación</div>
+    </div>
+
+    <div id="wrap">
+      <canvas id="cv" width="320" height="180"></canvas>
+    </div>
+
+    <div id="pad" style="display:none">
+      <div class="pad-dir">
+        <button class="pad-btn" onpointerdown="setKey('left',true)" onpointerup="setKey('left',false)" onpointerleave="setKey('left',false)">◀</button>
+        <button class="pad-btn" onpointerdown="setKey('right',true)" onpointerup="setKey('right',false)" onpointerleave="setKey('right',false)">▶</button>
+      </div>
+      <div class="pad-acts">
+        <button class="pad-btn" onpointerdown="triggerJump()">▲</button>
+        <button class="pad-act" onclick="triggerInteract()">⚡ INTERACTUAR (E)</button>
+      </div>
+    </div>
+
+    <div id="box"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/fx.js"></script>
 </body>
 </html>
